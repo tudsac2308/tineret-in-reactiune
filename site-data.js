@@ -76,6 +76,15 @@ window.SITE_DATA = {
             description_en: 'Icebreaker games and lots of energy with the student team from the “Simion Mehedinți” High School.',
             location: 'Vidra',
             post: 'noutati/atelier-cunoastere-vidra.html'
+        },
+        {
+            date: '2026-12-03',
+            title: 'Atelierul de cunoaștere de la Odobești',
+            title_en: 'Getting-to-know-you workshop in Odobești',
+            description: 'Jocuri, exerciții de comunicare și multă voie bună alături de liceenii de la Liceul Teoretic „Duiliu Zamfirescu”.',
+            description_en: 'Games, communication exercises and lots of fun with the students from the “Duiliu Zamfirescu” High School.',
+            location: 'Liceul Teoretic „Duiliu Zamfirescu”, Odobești',
+            post: 'noutati/atelier-cunoastere-odobesti.html'
         }
     ],
 
