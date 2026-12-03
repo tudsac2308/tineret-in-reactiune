@@ -69,6 +69,15 @@ window.SITE_DATA = {
             post: 'noutati/caravana-povestea-ta-vocea-ta.html'
         },
         {
+            date: '2026-11-25',
+            title: 'Întâlnirea de cunoaștere de la Dumitrești',
+            title_en: 'Getting-to-know-you meeting in Dumitrești',
+            description: 'Despre ce urmează în proiect anul viitor și un joc de cunoaștere, alături de elevii Liceului Teoretic „Grigore Gheba”.',
+            description_en: 'What is coming up in the project next year, plus an icebreaker game, with the students of the “Grigore Gheba” High School.',
+            location: 'Liceul Teoretic „Grigore Gheba”, Dumitrești',
+            post: 'noutati/intalnire-cunoastere-dumitresti.html'
+        },
+        {
             date: '2026-12-02',
             title: 'Atelierul de cunoaștere de la Vidra',
             title_en: 'Getting-to-know-you workshop in Vidra',
