@@ -1,7 +1,7 @@
 // sw.js - offline support. Pages, CSS, JS, JSON: network first (always fresh), cache / offline page as fallback.
 // Images and fonts: served from cache and refreshed in the background.
 // VERSION is bumped by _tools/build.py whenever files change, so every visitor gets them.
-var VERSION = 'tr-2026-12-03-2310';
+var VERSION = 'tr-2026-12-03-2314';
 
 var CORE = [
     '/', '/index.html', '/despre.html', '/noutati.html', '/calendar.html', '/donatii.html', '/contact.html',
@@ -12,7 +12,7 @@ var CORE = [
     '/fonts/patrick-hand-400-latin.woff2', '/fonts/patrick-hand-400-latin-ext.woff2',
     '/fonts/baloo-2-800-latin.woff2', '/fonts/baloo-2-800-latin-ext.woff2',
     '/noutati/atelier-cunoastere-odobesti.html', '/noutati/atelier-cunoastere-vidra.html',
-    '/noutati/caravana-povestea-ta-vocea-ta.html'
+    '/noutati/seara-cunoastere-internat-asachi.html', '/noutati/caravana-povestea-ta-vocea-ta.html'
 ];
 
 self.addEventListener('install', function (event) {

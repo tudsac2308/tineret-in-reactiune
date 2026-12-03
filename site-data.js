@@ -78,6 +78,15 @@ window.SITE_DATA = {
             post: 'noutati/atelier-cunoastere-vidra.html'
         },
         {
+            date: '2026-12-02',
+            title: 'Seara de cunoaștere de la internatul „Gheorghe Asachi”',
+            title_en: 'Getting-to-know-you evening at the “Gheorghe Asachi” dorm',
+            description: 'Povești, jocuri de cunoaștere și multe râsete alături de elevii de la internat.',
+            description_en: 'Stories, icebreaker games and lots of laughs with the students living at the dorm.',
+            location: 'Internatul Colegiului „Gheorghe Asachi”, Focșani',
+            post: 'noutati/seara-cunoastere-internat-asachi.html'
+        },
+        {
             date: '2026-12-03',
             title: 'Atelierul de cunoaștere de la Odobești',
             title_en: 'Getting-to-know-you workshop in Odobești',
