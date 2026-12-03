@@ -70,6 +70,65 @@ window.SITE_DATA = {
         }
     ],
 
+    // PROGRAMUL PROIECTULUI (18 luni) — apare pe pagina Calendar.
+    //   start / end: 'AAAA-LL-ZZ' (inclusiv); luna curentă e evidențiată automat
+    //   period:   textul afișat pentru perioadă
+    //   activity: activitatea principală
+    //   theme:    tematica atelierului (opțional)
+    // Evenimentele de mai sus care cad într-o lună apar automat ca linkuri la luna respectivă.
+    program: [
+        { month: 1, start: '2026-06-15', end: '2026-07-14', period: '15 iunie – 14 iulie 2026',
+          activity: 'Organizarea proiectului, cunoașterea și integrarea participanților, implicare civică',
+          theme: 'Cafeneaua Culturală și consolidarea grupului' },
+        { month: 2, start: '2026-07-15', end: '2026-08-14', period: '15 iulie – 14 august 2026',
+          activity: 'Promovarea proiectului și recrutarea tinerilor',
+          theme: 'Cafeneaua Culturală · „Vocea ta” – exprimarea opiniilor tinerilor · Participare activă și implicare în comunitate' },
+        { month: 3, start: '2026-08-15', end: '2026-09-13', period: '15 august – 13 septembrie 2026',
+          activity: 'Selecția participanților, organizare comunitară și pregătirea atelierelor',
+          theme: 'Caravana „Povestea ta / Vocea ta” în licee' },
+        { month: 4, start: '2026-09-14', end: '2026-10-14', period: '14 septembrie – 14 octombrie 2026',
+          activity: 'Siguranță, reguli și pregătirea primei activități',
+          theme: 'Curs de prim ajutor · Siguranța și protecția participanților' },
+        { month: 5, start: '2026-10-15', end: '2026-11-14', period: '15 octombrie – 14 noiembrie 2026',
+          activity: 'Pregătirea Competiției de idei și a mobilității' },
+        { month: 6, start: '2026-11-15', end: '2026-12-14', period: '15 noiembrie – 14 decembrie 2026',
+          activity: 'Hackathonul – Competiția de idei „De la problemă la soluție”, Focșani',
+          theme: 'Comunicare interpersonală, lucru în echipă, gestionarea emoțiilor și organizare comunitară' },
+        { month: 7, start: '2026-12-15', end: '2027-01-14', period: '15 decembrie 2026 – 14 ianuarie 2027',
+          activity: 'Reflecție, mentorat și organizare comunitară',
+          theme: '„Cu ce am rămas în urma competiției de idei”' },
+        { month: 8, start: '2027-01-15', end: '2027-02-14', period: '15 ianuarie – 14 februarie 2027',
+          activity: 'Dezvoltarea competențelor civice și de comunicare',
+          theme: 'Identificarea nevoilor comunității și elaborarea soluțiilor · Educație ecologică · Atelier CV și Youthpass · Redactarea petițiilor · Accesul la informații publice' },
+        { month: 9, start: '2027-02-15', end: '2027-03-14', period: '15 februarie – 14 martie 2027',
+          activity: 'Mobilitate la București (în vacanța școlară): „Primar/Președinte pentru o zi” și contactul cu autoritățile',
+          theme: 'Simularea „Primar/Președinte pentru o zi” · Ateliere media și pregătirea mobilității' },
+        { month: 10, start: '2027-03-15', end: '2027-04-14', period: '15 martie – 14 aprilie 2027',
+          activity: 'Mobilitatea de la Marginea · Media literacy și combaterea știrilor false',
+          theme: 'După mobilitate: atelier digital de gândire critică și combaterea știrilor false' },
+        { month: 11, start: '2027-04-15', end: '2027-05-14', period: '15 aprilie – 14 mai 2027',
+          activity: 'Implicare civică și pregătirea mobilității la București',
+          theme: 'Vizite la instituții publice, proiecte locale și prezentarea inițiativelor tinerilor' },
+        { month: 12, start: '2027-05-01', end: '2027-05-31', period: 'mai 2027',
+          activity: '„EU contez! Contribuția ta contează!”',
+          theme: 'Vizite în echipe la Consiliul Județean și la alte structuri locale, precum Consiliul Județean al Elevilor · Sprijin pentru proiectele locale ale grupurilor civice · Eveniment online „Obiectivele Europene pentru Tineret”' },
+        { month: 13, start: '2027-05-15', end: '2027-06-14', period: '15 mai – 14 iunie 2027',
+          activity: 'Mobilitatea la București (3 zile)',
+          theme: 'Ziua Europei (9 mai), marcată educativ și atractiv' },
+        { month: 14, start: '2027-06-15', end: '2027-07-14', period: '15 iunie – 14 iulie 2027',
+          activity: 'Drepturile omului, egalitate și combaterea discriminării · Obiectivele Europene pentru Tineret și participarea europeană',
+          theme: 'Analiza mobilității și reflecție asupra experiențelor de învățare · Atelier despre drepturile omului, egalitatea de șanse și combaterea traficului de ființe umane' },
+        { month: 15, start: '2027-07-15', end: '2027-08-14', period: '15 iulie – 14 august 2027',
+          activity: 'Evaluarea impactului proiectelor tinerilor',
+          theme: 'Drepturile omului, egalitatea de șanse și combaterea traficului de persoane · Pregătirea Youthpass' },
+        { month: 16, start: '2027-08-15', end: '2027-09-14', period: '15 august – 14 septembrie 2027',
+          activity: 'Evaluare finală și planificarea continuării' },
+        { month: 17, start: '2027-09-15', end: '2027-10-14', period: '15 septembrie – 14 octombrie 2027',
+          activity: 'Diseminarea și arhivarea rezultatelor' },
+        { month: 18, start: '2027-11-15', end: '2027-12-14', period: '15 noiembrie – 14 decembrie 2027',
+          activity: 'Evaluarea finală și evenimentul de închidere' }
+    ],
+
     // Sfaturile lui Spark (apar când apeși pe el, pe prima pagină).
     // href: 'signup' trimite la formularul de înscriere.
     sparkTips: [

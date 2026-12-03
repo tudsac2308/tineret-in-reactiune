@@ -2514,6 +2514,224 @@ html[lang="en"] .lang-note {
     outline-offset: 6px;
 }
 
+/* ---------- Programul proiectului (18 luni) ---------- */
+.program .inner-text {
+    margin-bottom: 1.25rem;
+}
+
+.program-progress {
+    max-width: 900px;
+    margin: 0 auto 1.75rem;
+    text-align: left;
+}
+
+.program-progress-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.5rem;
+    font-weight: 900;
+    font-size: 1.15rem;
+}
+
+.program-progress-top a {
+    color: var(--pop-blue);
+    text-decoration: underline;
+}
+
+.program-bar {
+    height: 26px;
+    background: var(--pop-white);
+    border: 4px solid var(--pop-black);
+    box-shadow: 6px 6px 0 var(--pop-black);
+    overflow: hidden;
+}
+
+.program-bar span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background-color: var(--pop-magenta);
+    background-image: repeating-linear-gradient(-45deg, transparent 0 8px, rgba(255, 255, 255, 0.25) 8px 16px);
+    border-right: 4px solid var(--pop-black);
+    transition: width 1.2s var(--bounce);
+}
+
+.program-list {
+    list-style: none;
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    gap: 1.1rem;
+    text-align: left;
+}
+
+/* The timeline line behind the month badges */
+.program-list::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 38px;
+    width: 6px;
+    background: var(--pop-black);
+}
+
+.program-month {
+    position: relative;
+    display: grid;
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+    scroll-margin-top: calc(var(--header-h) + 1.5rem);
+}
+
+.program-badge {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 82px;
+    height: 82px;
+    background: var(--pop-white);
+    border: 4px solid var(--pop-black);
+    box-shadow: 4px 4px 0 var(--pop-black);
+    line-height: 1;
+}
+
+.program-badge-label {
+    font-weight: 900;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    align-self: end;
+}
+
+.program-badge strong {
+    font-family: 'Bangers', cursive;
+    font-weight: 400;
+    font-size: 2.4rem;
+    color: var(--pop-blue);
+    align-self: start;
+}
+
+.program-body {
+    background: var(--pop-white);
+    border: 4px solid var(--pop-black);
+    box-shadow: 6px 6px 0 var(--pop-black);
+    padding: 0.9rem 1.1rem;
+}
+
+.program-period {
+    font-weight: 900;
+    font-size: 0.98rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--pop-magenta);
+}
+
+.program-activity {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 800;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 1.3rem;
+    line-height: 1.2;
+    margin: 0.2rem 0 0.35rem;
+}
+
+.program-theme {
+    font-size: 1.08rem;
+    line-height: 1.4;
+    color: #2A2A2A;
+}
+
+.program-links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.program-links a {
+    display: inline-block;
+    font-weight: 700;
+    color: var(--pop-black);
+    background: var(--pop-yellow);
+    border: 2px solid var(--pop-black);
+    padding: 0.15rem 0.6rem;
+}
+
+.program-links a:hover {
+    background: var(--pop-cyan);
+}
+
+/* Finished months: muted, with a check mark */
+.program-month.is-done .program-badge {
+    background: var(--pop-cyan);
+}
+
+.program-month.is-done .program-body {
+    background: #F1F1F1;
+    box-shadow: 4px 4px 0 var(--pop-black);
+}
+
+.program-check {
+    position: absolute;
+    top: -10px;
+    left: 62px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    font-weight: 900;
+    color: var(--pop-white);
+    background: var(--pop-blue);
+    border: 3px solid var(--pop-black);
+    border-radius: 50%;
+}
+
+/* This month */
+.program-month.is-now .program-badge {
+    background: var(--pop-yellow);
+    rotate: -4deg;
+}
+
+.program-month.is-now .program-badge strong {
+    color: var(--pop-magenta);
+}
+
+.program-month.is-now .program-body {
+    background: var(--pop-yellow);
+    box-shadow: 8px 8px 0 var(--pop-magenta);
+}
+
+.program-now {
+    position: absolute;
+    top: -14px;
+    right: 10px;
+    font-family: 'Bangers', cursive;
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+    color: var(--pop-white);
+    background: var(--pop-magenta);
+    border: 4px solid var(--pop-black);
+    box-shadow: 3px 3px 0 var(--pop-black);
+    padding: 0 0.7rem;
+    rotate: 6deg;
+}
+
+.program-month.is-target .program-body {
+    outline: 5px dashed var(--pop-magenta);
+    outline-offset: 6px;
+}
+
+.search-hit--program .search-type { background: var(--pop-yellow); }
+
 /* =====================================================================
    Responsiv
    ===================================================================== */
@@ -2623,6 +2841,13 @@ html[lang="en"] .lang-note {
     .search-dialog { margin-top: 12px; width: calc(100% - 24px); box-shadow: 6px 6px 0 var(--pop-black); border-width: 5px; }
     .search-keys { display: none; }
     .share-label { width: 100%; }
+    .program-month { grid-template-columns: 58px minmax(0, 1fr); gap: 0.7rem; }
+    .program-badge { width: 58px; height: 58px; }
+    .program-badge strong { font-size: 1.8rem; }
+    .program-badge-label { font-size: 0.7rem; letter-spacing: 1px; }
+    .program-list::before { left: 26px; }
+    .program-check { left: 40px; }
+    .program-activity { font-size: 1.15rem; }
 }
 
 /* ---------- Mișcare redusă ---------- */

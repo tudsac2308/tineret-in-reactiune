@@ -46,6 +46,20 @@
                     <div class="calendar-grid" id="events-upcoming"></div>
                 </section>
 
+                <section class="events-section program" id="program" aria-labelledby="program-title" hidden>
+                    <h2 id="program-title" class="events-heading comic-pop" data-i18n="program.title">Programul proiectului</h2>
+                    <p class="inner-text comic-pop" data-i18n="program.intro">18 luni de ateliere și activități, din iunie 2026 până în decembrie 2027.</p>
+                    <div class="program-progress comic-pop">
+                        <div class="program-progress-top">
+                            <span id="programLabel"></span>
+                            <a id="programJump" href="#program" hidden data-i18n="program.jump">Vezi luna curentă ↓</a>
+                        </div>
+                        <div class="program-bar" id="programBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-labelledby="program-title"><span></span></div>
+                    </div>
+                    <p class="lang-note" lang="en">🇷🇴 The month-by-month details are in Romanian.</p>
+                    <ol class="program-list" id="programList"></ol>
+                </section>
+
                 <section class="events-section" id="events-past-section" aria-labelledby="past-title" hidden>
                     <h2 id="past-title" class="events-heading comic-pop" data-i18n="cal.past">Evenimente trecute</h2>
                     <div class="calendar-grid" id="events-past"></div>

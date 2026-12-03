@@ -52,6 +52,21 @@
                 text: e.location, text_en: e.location_en,
                 date: e.date
             });
+        }).concat(programDocs());
+    }
+
+    // The 18-month programme (site-data.js), so "hackathon" or "Youthpass" finds the right month.
+    function programDocs() {
+        var list = (window.SITE_DATA && SITE_DATA.program) || [];
+        return list.filter(function (m) { return m && m.month && m.activity; }).map(function (m) {
+            return prepare({
+                type: 'program',
+                url: 'calendar.html#luna-' + m.month,
+                title: 'Luna ' + m.month + ': ' + m.activity,
+                title_en: 'Month ' + m.month + ': ' + m.activity,
+                desc: m.theme || m.period,
+                text: m.period
+            });
         });
     }
 
@@ -129,7 +144,8 @@
     var TYPE_LABEL = {
         page: ['Pagină', 'Page'],
         post: ['Noutăți', 'News'],
-        event: ['Eveniment', 'Event']
+        event: ['Eveniment', 'Event'],
+        program: ['Program', 'Programme']
     };
 
     function build() {

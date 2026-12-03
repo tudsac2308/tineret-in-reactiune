@@ -243,13 +243,13 @@
 
         if (window.TR_REVEAL) { TR_REVEAL.observe(up); TR_REVEAL.observe(past); }
         injectStructuredData(ev.upcoming);
-        focusLinkedEvent();
     }
 
-    // calendar.html#ev-... (from search results): the cards are rendered by JS, so scroll to it ourselves.
+    // calendar.html#ev-... / #luna-... (search results, programme links): the cards are rendered by JS,
+    // so scroll to the card and highlight it ourselves.
     var linkedHandled = false;
     function focusLinkedEvent() {
-        if (linkedHandled || !/^#ev-/.test(location.hash)) return;
+        if (linkedHandled || !/^#(ev|luna)-/.test(location.hash)) return;
         var card = document.getElementById(decodeURIComponent(location.hash.slice(1)));
         if (!card) return;
         linkedHandled = true;
@@ -345,14 +345,116 @@
         countdownTimer = setInterval(tick, 30000);
     }
 
+    // ---------- Project programme (SITE_DATA.program, 18 months) ----------
+    function programMonths() {
+        var list = (window.SITE_DATA && SITE_DATA.program) || [];
+        return list.filter(function (m) { return m && m.start && m.end && m.activity; }).map(function (m) {
+            return { raw: m, start: localToDate(m.start, '00:00'), end: localToDate(addDays(m.end, 1), '00:00') };
+        }).sort(function (a, b) { return a.start - b.start; });
+    }
+
+    function renderProgram() {
+        var box = document.getElementById('program');
+        var list = document.getElementById('programList');
+        if (!box || !list) return;
+        var months = programMonths();
+        box.hidden = !months.length;
+        if (!months.length) return;
+
+        var now = Date.now();
+        var first = months[0].start.getTime();
+        var last = Math.max.apply(null, months.map(function (m) { return m.end.getTime(); }));
+        var current = months.filter(function (m) { return m.start.getTime() <= now && now < m.end.getTime(); });
+        var done = months.filter(function (m) { return m.end.getTime() <= now; }).length;
+
+        // Progress bar: share of the whole project period that has passed.
+        var pct = Math.round(Math.max(0, Math.min(1, (now - first) / (last - first))) * 100);
+        var bar = document.getElementById('programBar');
+        var label = document.getElementById('programLabel');
+        var jump = document.getElementById('programJump');
+        if (label) {
+            if (now < first) label.textContent = t('Proiectul începe pe ', 'The project starts on ') + longDate(months[0].start);
+            else if (now >= last) label.textContent = t('Proiect încheiat: toate cele ', 'Project complete: all ') + months.length + t(' luni', ' months');
+            else if (current.length) label.textContent = t('Suntem în luna ', 'We are in month ') + current[0].raw.month + t(' din ', ' of ') + months.length;
+            else label.textContent = done + t(' luni încheiate din ', ' months completed of ') + months.length;
+        }
+        if (bar) {
+            bar.firstElementChild.style.width = pct + '%';
+            bar.setAttribute('aria-valuenow', String(pct));
+            bar.setAttribute('aria-valuetext', label ? label.textContent : pct + '%');
+        }
+        if (jump) {
+            jump.hidden = !current.length;
+            if (current.length) jump.href = '#luna-' + current[0].raw.month;
+        }
+
+        var all = getEvents();
+        var events = all.upcoming.concat(all.past);
+
+        list.replaceChildren();
+        months.forEach(function (m) {
+            var isDone = m.end.getTime() <= now;
+            var isNow = current.indexOf(m) > -1;
+            var li = el('li', 'program-month comic-pop' + (isDone ? ' is-done' : '') + (isNow ? ' is-now' : ''));
+            li.id = 'luna-' + m.raw.month;
+            if (isNow) li.setAttribute('aria-current', 'step');
+
+            var badge = el('div', 'program-badge');
+            badge.appendChild(el('span', 'program-badge-label', t('LUNA', 'MONTH')));
+            badge.appendChild(el('strong', null, String(m.raw.month)));
+            li.appendChild(badge);
+
+            var body = el('div', 'program-body');
+            body.appendChild(el('p', 'program-period', m.raw.period));
+            body.appendChild(el('h3', 'program-activity', m.raw.activity));
+            if (m.raw.theme) body.appendChild(el('p', 'program-theme', m.raw.theme));
+
+            // Events (and their articles) that happen during this month.
+            var links = el('ul', 'program-links');
+            var posts = {};
+            events.filter(function (ev) { return ev.start >= m.start && ev.start < m.end; })
+                .sort(function (a, b) { return a.start - b.start; })
+                .forEach(function (ev) {
+                    var item = el('li');
+                    var a = el('a', null, '📅 ' + ev.title());
+                    a.href = '#ev-' + ev.id;
+                    item.appendChild(a);
+                    links.appendChild(item);
+                    if (ev.raw.post && !posts[ev.raw.post]) {
+                        posts[ev.raw.post] = true;
+                        var pi = el('li');
+                        var pa = el('a', null, '📰 ' + t('Citește articolul', 'Read the article'));
+                        pa.href = (window.TR_ROOT || '') + ev.raw.post;
+                        pi.appendChild(pa);
+                        links.appendChild(pi);
+                    }
+                });
+            if (links.childNodes.length) body.appendChild(links);
+            li.appendChild(body);
+
+            if (isNow) li.appendChild(el('span', 'program-now', t('ACUM', 'NOW')));
+            else if (isDone) li.appendChild(el('span', 'program-check', '✓'));
+            list.appendChild(li);
+        });
+
+        if (window.TR_REVEAL) TR_REVEAL.observe(list);
+    }
+
     function renderAll() {
         renderCalendarPage();
+        renderProgram();
         renderNextEvent();
+        focusLinkedEvent();
     }
 
     document.addEventListener('DOMContentLoaded', function () {
         renderAll();
         if (window.TR_I18N) TR_I18N.onChange(renderAll);
+        window.addEventListener('hashchange', function () {
+            document.querySelectorAll('.is-target').forEach(function (n) { n.classList.remove('is-target'); });
+            linkedHandled = false;
+            focusLinkedEvent();
+        });
     });
 
     window.TR_CALENDAR = { getEvents: getEvents, buildIcs: buildIcs, googleUrl: googleUrl, whenText: whenText };
