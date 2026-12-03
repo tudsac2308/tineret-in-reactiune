@@ -2192,6 +2192,36 @@ html[lang="en"] .lang-note {
     text-decoration: underline;
 }
 
+.prose blockquote {
+    position: relative;
+    padding: 1.1rem 1.25rem 1.1rem 3.2rem;
+    background: var(--pop-white);
+    border: 4px solid var(--pop-black);
+    border-left-width: 12px;
+    border-left-color: var(--pop-magenta);
+    box-shadow: 6px 6px 0 var(--pop-black);
+    font-size: 1.25rem;
+    font-style: italic;
+}
+
+.prose blockquote::before {
+    content: '“';
+    position: absolute;
+    left: 0.6rem;
+    top: -0.4rem;
+    font-family: 'Bangers', cursive;
+    font-size: 4rem;
+    font-style: normal;
+    color: var(--pop-magenta);
+}
+
+.prose blockquote footer {
+    margin-top: 0.6rem;
+    font-size: 1.05rem;
+    font-style: normal;
+    font-weight: 700;
+}
+
 .prose .callout {
     padding: 1rem 1.25rem;
     background: var(--pop-yellow);

@@ -67,6 +67,15 @@ window.SITE_DATA = {
             description_en: 'We invite students to join our team and “vote” for volunteering and their community.',
             location: 'Liceul „Duiliu Zamfirescu”, Odobești',
             post: 'noutati/caravana-povestea-ta-vocea-ta.html'
+        },
+        {
+            date: '2026-12-02',
+            title: 'Atelierul de cunoaștere de la Vidra',
+            title_en: 'Getting-to-know-you workshop in Vidra',
+            description: 'Jocuri de cunoaștere și multă energie alături de echipa de liceeni de la Liceul Teoretic „Simion Mehedinți”.',
+            description_en: 'Icebreaker games and lots of energy with the student team from the “Simion Mehedinți” High School.',
+            location: 'Vidra',
+            post: 'noutati/atelier-cunoastere-vidra.html'
         }
     ],
 

@@ -53,6 +53,7 @@ TAGS = {
     'voluntariat': ('Voluntariat', 'Volunteering'),
     'evenimente': ('Evenimente', 'Events'),
     'licee': ('Licee', 'High schools'),
+    'ateliere': ('Ateliere', 'Workshops'),
 }
 
 COVER_COLORS = ('magenta', 'blue', 'yellow', 'cyan')
